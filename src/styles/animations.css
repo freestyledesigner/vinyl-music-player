@@ -1,0 +1,103 @@
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS - Smooth, Apple-style motion
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   VINYL SPIN - Constant rotation at 33 1/3 RPM
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.vinyl-disc.spinning {
+  animation: spin 1.8s linear infinite;
+}
+
+.vinyl-disc.paused {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TONEARM - Smooth pivot motion
+   ───────────────────────────────────────────────────────────── */
+
+.tonearm {
+  transform-origin: 90% 90%;
+  transition: transform 0.8s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.tonearm.resting {
+  transform: rotate(-30deg);
+}
+
+.tonearm.playing {
+  transform: rotate(var(--arm-angle, 0deg));
+  transition: transform 0.1s linear;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FADE IN - Subtle entrance
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s var(--ease-out-expo) forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCALE IN - Gentle pop
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.3s var(--ease-out-expo) forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PULSE - Subtle breathing effect
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.pulse {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}

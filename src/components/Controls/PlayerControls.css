@@ -1,0 +1,272 @@
+/* ═══════════════════════════════════════════════════════════
+   PLAYER CONTROLS - Square block, fills parent
+   ═══════════════════════════════════════════════════════════ */
+
+.player-controls {
+  width: 100%;
+  height: 100%;
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-lg);
+
+  /* Subtle card effect */
+  box-shadow: var(--shadow-card);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TRACK INFO - Clean typography
+   ───────────────────────────────────────────────────────────── */
+
+.track-info {
+  text-align: center;
+  padding: 0 var(--spacing-md);
+}
+
+.track-name {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PROGRESS SECTION - Refined scrubber
+   ───────────────────────────────────────────────────────────── */
+
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.time {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-mono);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MAIN CONTROLS - Centered hierarchy
+   ───────────────────────────────────────────────────────────── */
+
+.controls-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COMMON BUTTON STYLES - Tactile feedback
+   ───────────────────────────────────────────────────────────── */
+
+.control-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  color: var(--color-text-tertiary);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-soft);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.control-btn.active {
+  color: var(--color-text-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PLAY/PAUSE - Primary action button
+   ───────────────────────────────────────────────────────────── */
+
+.play-pause-btn {
+  width: 64px;
+  height: 64px;
+  background: var(--color-text-primary);
+  color: var(--color-white);
+  margin: 0 var(--spacing-sm);
+
+  /* Refined shadow */
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.play-pause-btn:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+  transform: scale(1.02);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.play-pause-btn:active {
+  transform: scale(0.98);
+}
+
+.play-pause-btn:disabled {
+  background: var(--color-gray-300);
+  box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   NAVIGATION BUTTONS - Secondary actions
+   ───────────────────────────────────────────────────────────── */
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   VOLUME CONTROL - Minimal slider
+   ───────────────────────────────────────────────────────────── */
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  padding-top: var(--spacing-xs);
+}
+
+.volume-slider {
+  width: 100px;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-text-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-text-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PROGRESS BAR - Refined scrubber
+   ───────────────────────────────────────────────────────────── */
+
+.progress-bar-container {
+  flex: 1;
+  height: 3px;
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+  position: relative;
+}
+
+/* Progress handle on hover */
+.progress-bar-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--progress, 0%);
+  transform: translate(-50%, -50%) scale(0);
+  width: 12px;
+  height: 12px;
+  background: var(--color-text-primary);
+  border-radius: 50%;
+  transition: transform var(--transition-fast);
+  pointer-events: none;
+
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.progress-bar-container:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 420px) {
+  .player-controls {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  .play-pause-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .track-name {
+    font-size: var(--font-size-md);
+  }
+}

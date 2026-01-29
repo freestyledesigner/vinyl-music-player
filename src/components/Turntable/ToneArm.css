@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════
+   TONEARM - Pivots from top-right, needle over vinyl
+   Starts at outer edge, moves toward center as song plays
+   ═══════════════════════════════════════════════════════════ */
+
+.tonearm-container {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 55%;
+  height: 55%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tonearm {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+
+  /* Pivot point: top-right corner where the base sits */
+  transform-origin: calc(100% - 14px) 14px;
+  transform: rotate(var(--arm-angle, 28deg));
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.tonearm.on-record {
+  transition: transform 0.15s linear;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PIVOT - The mounting point (top right corner)
+   ───────────────────────────────────────────────────────────── */
+
+.arm-pivot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+
+  background:
+    radial-gradient(
+      circle at 40% 40%,
+      #f0f0f2 0%,
+      #d8d8dc 50%,
+      #a0a0a4 100%
+    );
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Pivot center dot */
+.arm-pivot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background:
+    radial-gradient(
+      circle at 40% 40%,
+      #999 0%,
+      #666 100%
+    );
+  border-radius: 50%;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ARM TUBE - Extends from pivot toward the record center
+   ───────────────────────────────────────────────────────────── */
+
+.arm-tube {
+  position: absolute;
+  top: 11px;
+  right: 20px;
+  width: 75%;
+  height: 5px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #e8e8ec 0%,
+      #c8c8cc 40%,
+      #a0a0a4 100%
+    );
+  border-radius: 2.5px;
+
+  /* Angle the arm to point toward the vinyl */
+  transform-origin: right center;
+  transform: rotate(52deg);
+
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COUNTERWEIGHT - Back of the arm (near pivot)
+   ───────────────────────────────────────────────────────────── */
+
+.arm-counterweight {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      #c0c0c4 0%,
+      #808084 60%,
+      #606064 100%
+    );
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HEADSHELL - Front of the arm (over the record)
+   ───────────────────────────────────────────────────────────── */
+
+.arm-headshell {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 8px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #e0e0e4 0%,
+      #c0c0c4 100%
+    );
+  border-radius: 1px 3px 3px 1px;
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARTRIDGE - Holds the needle
+   ───────────────────────────────────────────────────────────── */
+
+.arm-cartridge {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  margin-top: 1px;
+  width: 8px;
+  height: 5px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #2a2a2c 0%,
+      #1a1a1c 100%
+    );
+  border-radius: 1px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   NEEDLE - The stylus tip
+   ───────────────────────────────────────────────────────────── */
+
+.arm-needle {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 6px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #a0a0a4 0%,
+      #e8e8ec 50%,
+      #a0a0a4 100%
+    );
+  border-radius: 0 0 0.5px 0.5px;
+
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
